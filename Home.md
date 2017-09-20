@@ -28,11 +28,13 @@ The following variables are required as input:
  - <code>draw</code>: 1 to draw slice by slice calculations, including ROI thickness and volume; 0 to exclude all drawings
 
 The function outputs and saves 3 variables:
-  - <code>roi_gm_th</code>: ROI thickness, in mm,
-  - <code>roi_gm_vol</code>: ROI volume, in mm<sup>3</sup>,
-  - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>
+  - <code>roi_gm_th</code>: thickness of the ROI, in mm, and is the mean distance between the outer and inner masks. It is calculated by averaging voxel-by-voxel thickness thickness measurements taken in two directions (outer to inner mask, and inner to outer mask), in every slices, and following user-specified step size. When the ROI represents a gyrus, the outer and inner masks correspond to GM and WM, and the mean thickness corresponds to gyral or cortical thickness. This part of the code is based on a tool previously developed by C. Gray (Clinical Research Imaging Centre (CRIC), Edinburgh, Scotland, UK) for the purpose of measuring the distance between a stent and the arterial wall inside which it lies. The basics of the CRIC tool with regards to thickness measurements apply to our work, but we have since adapted and expanded it in order to account for complicated curvatures in gyral folding.
+  - <code>roi_gm_vol</code>: volume of the entire ROI, in mm<sup>3</sup>, calculated by summing the area of the ROI, e.g., a gyrus, in each slice.
+  - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice.
 
 **Example 1:** 
+
+1. Download and unzip the folder entitled _example1_. It contains manually segmented outer and inner (GM and WM) masks which make up the subject's superior frontal gyrus, or SFG, and were drawn on the difference volume, T1-T2. 
 
 <code>[s1_sfg_gm_th,s1_sfg_l_gm_vol,s1_sfg_wm_sa] = masks2metrics(1,1,'sfg','l',3,1)</code>
 
