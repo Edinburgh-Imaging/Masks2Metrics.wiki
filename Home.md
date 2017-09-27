@@ -13,7 +13,7 @@ Welcome to the Masks2Metrics wiki!
 
 **Usage:**
 
-The ROI must be defined by paired Nifti (.nii) masks, and drawn continuously along one direction (x-, y- or z-axis). In the case of the ROI being a gyrus, the paired masks would be the corresponding grey matter (GM) and white matter (WM) curves. Paired ROI nifti (.nii) masks are expected to be of the form _subj_roi_hem_gm/wmsegments.nii_. An example of a pair corresponding to subject 1's right superior frontal gyrus (SFG) would be _1_sfg_r_gm1.nii_ and _1_sfg_r_wm1.nii_. The ROI metrics calculated in that case correspond to grey matter thickness (_GM<sub>th</sub>_), grey matter volume(_GM<sub>vol</sub>_),and white matter surface area (_WM<sub>sa</sub>_).
+The ROI must be defined by paired Nifti (.nii) masks, and drawn continuously along one direction (x-, y- or z-axis). In the case of the ROI being a gyrus, the paired masks would be the corresponding grey matter (GM) and white matter (WM) curves. Paired ROI nifti (.nii) masks are expected to be of the form _subj_roi_hem_gm/wmsegment#.nii_. An example of a pair corresponding to subject 1's right superior frontal gyrus (SFG) would be _1_sfg_r_gm1.nii_ and _1_sfg_r_wm1.nii_. The ROI metrics calculated in that case correspond to grey matter thickness (_GM<sub>th</sub>_), grey matter volume(_GM<sub>vol</sub>_),and white matter surface area (_WM<sub>sa</sub>_).
 
 After browsing to the directory containing the paired masks, the code is run using a single command line of the form:
 
@@ -32,17 +32,12 @@ The function outputs and saves 3 variables:
   - <code>roi_gm_vol</code>: volume of the entire ROI, in mm<sup>3</sup>, calculated by summing the area of the ROI, e.g., a gyrus, in each slice.
   - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice.
 
-**Example 1:** 
+**Example:** 
 
-1. Download and unzip the folder entitled _example1_. It contains manually segmented outer and inner (GM and WM) masks which make up the subject's superior frontal gyrus, or SFG, and were drawn on the difference volume, T1-T2. 
+1. Download and unzip the folder entitled _example_. It contains 3 manually segmented outer and inner (GM and WM) masks which make up part of a subject's left superior frontal gyrus, or SFG, and were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 1). 
 
-<code>[s1_sfg_gm_th,s1_sfg_l_gm_vol,s1_sfg_wm_sa] = masks2metrics(1,1,'sfg','l',3,1)</code>
+To process these segments, type the following:
 
-In this example, <code>masks2metrics</code> is applied to subject 1, whose region of interest,'sfg', is situated in the left hemisphere and has been drawn using one set of paired masks, or segments, _1_sfg_l_gm1.nii_ and _1_sfg_l_wm1.nii_. The step size to be used for thickness calculations is 3, and metrics-related GUI will be displayed.
+<code>[s1_sfg_gm_th,s1_sfg_l_gm_vol,s1_sfg_wm_sa] = masks2metrics(1,3,'sfg','l',3,1)</code>
 
-**Example 2:**
-
-<code>[s3_sfg_gm_th,s3_sfg_l_gm_vol,s3_sfg_wm_sa] = masks2metrics(6,22,'cg','r',3,0)</code>
-
-Here, <code>masks2metrics</code> is applied to subject 6, whose region of interest,'cg', is situated in the right hemisphere and is drawn using 22 sets of paired masks, or segments, of the form _6_cg_r_gmXX.nii_ and _6_cg_r_wmXX.nii_. The step size to be used for thickness calculations is 3 and metrics-related GUI will not be displayed (<code>draw</code>=0).
-
+In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=1</code>), whose region of interest,'sfg' (<code>roi='sfg'</code>), is situated in the left hemisphere (<code>hem='l'</code>) and has been drawn using 3 set of paired masks, or segments (<code>segments=3</code>), of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_. The step size to be used for thickness calculations is 3 (<code>step_size=3</code>), and metrics-related GUI will be displayed (<code>draw=1</code>).
