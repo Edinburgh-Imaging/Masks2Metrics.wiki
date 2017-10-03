@@ -34,10 +34,16 @@ The function outputs and saves 3 variables:
 
 **Example:** 
 
-1. Download and unzip the folder entitled _example_. It contains 3 manually segmented outer and inner (GM and WM) masks which make up part of a subject's left superior frontal gyrus, or SFG, and were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 1). 
+1. Download and unzip the folder entitled _example_. It contains 3 manually segmented outer and inner (GM and WM) masks which make up part of a subject's left superior frontal gyrus, or SFG, and were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 2). 
+
+Figure 2
 
 To process these segments, type the following:
 
 <code>[s1_sfg_gm_th,s1_sfg_l_gm_vol,s1_sfg_wm_sa] = masks2metrics(1,3,'sfg','l',3,1)</code>
 
-In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=1</code>), whose region of interest,'sfg' (<code>roi='sfg'</code>), is situated in the left hemisphere (<code>hem='l'</code>) and has been drawn using 3 set of paired masks, or segments (<code>segments=3</code>), of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_. The step size to be used for thickness calculations is 3 (<code>step_size=3</code>), and metrics-related GUI will be displayed (<code>draw=1</code>).
+In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=1</code>), whose region of interest,'sfg' (<code>roi='sfg'</code>), is situated in the left hemisphere (<code>hem='l'</code>) and has been drawn using 3 sets of paired masks, or segments (<code>segments=3</code>), of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_. The step size to be used for thickness calculations is 3 (<code>step_size=3</code>), and metrics-related GUI will be displayed (<code>draw=1</code>). Figure 3 shows an example of the metrics calculated in the same axial slice for each of the 3 paired segments.
+
+Figure 3
+
+
