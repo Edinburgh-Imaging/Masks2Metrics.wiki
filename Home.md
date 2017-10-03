@@ -49,17 +49,17 @@ Figure 3
 
 The 3 metrics for the ROI in this example are as follows: 
 
-s1_sfg_gm_th =
+<code>s1_sfg_gm_th = </code>
 
     1.8955
 
 
-s1_sfg_l_gm_vol =
+<code>s1_sfg_l_gm_vol = </code>
 
     1256
 
 
-s1_sfg_wm_sa =
+<code>s1_sfg_wm_sa = </code>
 
     423.8885
 
