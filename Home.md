@@ -47,3 +47,20 @@ In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=
 Figure 3
 
 
+The 3 metrics for the ROI in this example are as follows: 
+
+s1_sfg_gm_th =
+
+    1.8955
+
+
+s1_sfg_l_gm_vol =
+
+        1256
+
+
+s1_sfg_wm_sa =
+
+  423.8885
+
+
