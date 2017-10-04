@@ -32,7 +32,12 @@ The function calculates, saves, and outputs 3 variables (Figure 1):
   - <code>roi_gm_vol</code>: volume of the entire ROI, in mm<sup>3</sup>, calculated by summing the area of the ROI, e.g., a gyrus, in each slice (Figure 1c).
   - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice.
 
+
 ![Figure 1](https://github.com/Edinburgh-Imaging/Masks2Metrics/Figure1-gmth_wmsa_gmvol.png)
+
+
+link:
+[Figure 1](https://github.com/Edinburgh-Imaging/Masks2Metrics/Figure1-gmth_wmsa_gmvol.png)
 
 _**Figure 1.**_ _The three metrics calculated by Masks2Metrics are ROI thickness (a,b, in red), inner mask’s surface area (c, in yellow), and ROI volume (c, in blue)._ 
 
