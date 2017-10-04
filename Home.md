@@ -33,7 +33,7 @@ The function calculates, saves, and outputs 3 variables (Figure 1):
   - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice.
 
 
-![Figure 1](https://github.com/Edinburgh-Imaging/Masks2Metrics/Figure1-gmth_wmsa_gmvol.png)
+![Figure 1](Masks2Metrics/Figure1-gmth_wmsa_gmvol.png)
 
 
 link:
