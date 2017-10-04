@@ -28,9 +28,15 @@ The following variables are required as input:
  - <code>draw</code>: 1 to draw slice by slice calculations, including ROI thickness and volume; 0 to exclude all drawings
 
 The function outputs and saves 3 variables:
-  - <code>roi_gm_th</code>: thickness of the ROI, in mm, and is the mean distance between the outer and inner masks. It is calculated by averaging voxel-by-voxel thickness thickness measurements taken in two directions (outer to inner mask, and inner to outer mask), in every slices, and following user-specified step size. When the ROI represents a gyrus, the outer and inner masks correspond to GM and WM, and the mean thickness corresponds to gyral or cortical thickness. This part of the code is based on a tool previously developed by C. Gray (Clinical Research Imaging Centre (CRIC), Edinburgh, Scotland, UK) for the purpose of measuring the distance between a stent and the arterial wall inside which it lies. The basics of the CRIC tool with regards to thickness measurements apply to our work, but we have since adapted and expanded it in order to account for complicated curvatures in gyral folding.
+  - <code>roi_gm_th</code>: thickness of the ROI, in mm, and is the mean distance between the outer and inner masks. It is calculated by averaging voxel-by-voxel nonzero thickness measurements taken in two directions (outer to inner mask, and inner to outer mask), in each slice, and following user-specified step size. When the ROI represents a gyrus, the outer and inner masks correspond to GM and WM, and the mean thickness corresponds to gyral or cortical thickness. This part of the code is based on a tool previously developed by C. Gray (Clinical Research Imaging Centre (CRIC), Edinburgh, Scotland, UK) for the purpose of measuring the distance between a stent and the arterial wall inside which it lies. The basics of the CRIC tool with regards to thickness measurements apply to our work, but we have since adapted and expanded it in order to account for complicated curvatures in gyral folding.
   - <code>roi_gm_vol</code>: volume of the entire ROI, in mm<sup>3</sup>, calculated by summing the area of the ROI, e.g., a gyrus, in each slice.
   - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice.
+
+In the event that multiple segments constitute an ROI, the 3 metrics are calculated as follows:
+  - <code>roi_gm_th</code>: averaging voxel-by-voxel nonzero thickness measurements made in each slice, for all segments.
+  - <code>roi_gm_vol</code>: summing the area of the ROI defined by the multiple segments in every slice.
+  - <code>roi_wm_sa</code>: summing the inner mask length (e.g., WM) of every segment in every slice.
+
 
 **Example:** 
 
@@ -47,7 +53,7 @@ In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=
 Figure 3
 
 
-The 3 metrics for the ROI in this example are as follows: 
+The 3 metrics are calculated for the ROI defined by the 3 segments. The final output is as follows: 
 
 <code>s1_sfg_gm_th = </code>
 
