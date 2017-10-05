@@ -46,45 +46,6 @@ In the event that multiple segments constitute an ROI, the 3 metrics are calcula
   - <code>roi_wm_sa</code>: summing the inner mask length (e.g., WM) of every segment in every slice.
 
 
-**Example:** 
-
-1. Download and unzip the folder entitled _example_. It contains 3 manually segmented outer and inner (GM and WM) masks which make up part of a subject's left superior frontal gyrus, or SFG, and were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 2). 
-
-
-![Figure 2](https://github.com/Edinburgh-Imaging/Masks2Metrics/blob/master/Figure2-T1_T2_T1-T2_3segs.png)
-
-_**Figure 2.**_ _The T1 (a), T2 (b), and difference volume T1-T2 (c) of a healthy 57-year-old male, and a partial segmentation of the left superior frontal gyrus using 3 sets of paired masks, or segments (d). For more accurate GM-WM masks, the paired masks were drawn on the difference volume rather than on the raw T1 volume._
-
-
-To process these segments, type the following:
-
-<code>[s1_sfg_gm_th,s1_sfg_l_gm_vol,s1_sfg_wm_sa] = masks2metrics(1,3,'sfg','l',3,1)</code>
-
-In this example, <code>masks2metrics</code> is applied to subject 1 (<code>subj=1</code>), whose region of interest,'sfg' (<code>roi='sfg'</code>), is situated in the left hemisphere (<code>hem='l'</code>) and has been drawn using 3 sets of paired masks, or segments (<code>segments=3</code>), of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_. The step size to be used for thickness calculations is 3 (<code>step_size=3</code>), and metrics-related GUI will be displayed (<code>draw=1</code>). Figure 3 shows snapshots of the metrics calculated in the same axial slice for each of the 3 paired segments, or masks, with one segment per row. Inner to outer mask thickness measurements for the 3 paired masks in a sample slice can be seen in the first column, outer to inner mask thickness measurements in the second column, and ROI volume calculations in the third column. 
-
-
-![Figure 3](https://github.com/Edinburgh-Imaging/Masks2Metrics/blob/master/Figure3-M2M_results_for_3_segments.png)
-
-_**Figure 3.**_ _A snapshot of Masks2Metrics’s analysis of an ROI defined by 3 paired masks or segments, in a sample slice. Each row represents calculations for one of the segments- row 1 (a-c): segment 1, row 2 (d-f): segment 2, row 3 (g-i): segment 3. The thickness of the ROI is calculated by averaging all nonzero thicknesses- outer to inner (a, d, g) and inner to outer (b, e, h)- across all slices . The ROI’s volume is calculated by summing the ROI’s areas across all segments and slices (c, f, i). Similarly, the inner mask’s surface area is calculated by summing the areas of the 3 segments’ inner (e.g., WM) masks across all slices. Voxel size is incorporated in all the measurements._
-
-
-
-The 3 metrics are calculated for the ROI defined by the 3 segments. The final output is as follows: 
-
-<code>s1_sfg_gm_th = </code>
-
-    1.8955
-
-
-<code>s1_sfg_l_gm_vol = </code>
-
-    1256
-
-
-<code>s1_sfg_wm_sa = </code>
-
-    423.8885
-
 
 
 
