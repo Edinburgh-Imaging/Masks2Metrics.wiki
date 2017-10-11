@@ -1,2 +1,4 @@
-Description of how functions relate to each other - variables in/out are described in the header of each function
 
+![Figure 1](https://github.com/Edinburgh-Imaging/Masks2Metrics/blob/master/Figure-workflow.png)
+
+_**Figure 1.**_ _A workflow diagram depicting how all the Masks2Metrics functions relate to one another. Variables in/out are described in the function headers._
