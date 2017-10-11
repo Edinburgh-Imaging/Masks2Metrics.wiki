@@ -46,6 +46,7 @@ In the event that multiple segments constitute an ROI, the 3 metrics are calcula
   - <code>roi_wm_sa</code>: summing the inner mask length (e.g., WM) of every segment in every slice.
 
 
+Additionally, the corresponding mean Frechet and modified Hausdorff distances between the paired masks are calculated and saved as matrices. 
 
 
 
