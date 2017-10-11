@@ -43,3 +43,4 @@ The 3 metrics are calculated for the ROI defined by the 3 segments. The final ou
 
     423.8885
 
+Additionally, the gyrus's corresponding mean Fréchet and modified Hausdorff distances are saved at the matrix files _1_sfg_l_mean_frechet_step3.mat_ and _1_sfg_l_mean_modified_hausdorff_step3.mat_, respectively.
