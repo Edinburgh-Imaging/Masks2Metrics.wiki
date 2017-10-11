@@ -1,6 +1,6 @@
 **Short Tutorial** 
 
-Download and unzip the folder entitled _[example](https://github.com/Edinburgh-Imaging/Masks2Metrics/tree/master/example)_ located on the home page. It contains 3 manually segmented outer and inner (GM and WM) masks (of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_) which make up part of a subject's left superior frontal gyrus, or SFG. The masks were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 1). 
+Download and unzip the folder entitled _[example](https://github.com/Edinburgh-Imaging/Masks2Metrics/tree/master/example.zip)_ located on the home page. It contains 3 manually segmented outer and inner (GM and WM) masks (of the form _1_sfg_l_gmXX.nii_ and _1_sfg_l_wmXX.nii_) which make up part of a subject's left superior frontal gyrus, or SFG. The masks were drawn on the subject's difference volume, T1-T2, rather than their T1 volume in order to improve the image's contrast (Figure 1). 
 
 
 ![Figure 1](https://github.com/Edinburgh-Imaging/Masks2Metrics/blob/master/Figure-T1_T2_T1-T2_3segs.png)
