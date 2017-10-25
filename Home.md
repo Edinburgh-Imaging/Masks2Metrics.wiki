@@ -48,5 +48,7 @@ In the event that multiple segments constitute an ROI, the 3 metrics are calcula
 
 Additionally, the corresponding mean Frechet and modified Hausdorff distances between the paired masks are calculated and saved as matrices. 
 
+For an example on how this tool can be used, please refer to our _[short tutorial](https://github.com/Edinburgh-Imaging/Masks2Metrics/wiki/Short-tutorial)_ page. A _[workflow](https://github.com/Edinburgh-Imaging/Masks2Metrics/wiki/Workflow)_ page is also available highlighting communication between all the functions.
+
 
 
