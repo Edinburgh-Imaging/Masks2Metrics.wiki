@@ -29,7 +29,7 @@ The following variables are required as input:
  - <code>step_size</code>: used to identify the second endpoint of the line to which the perpendicular will be drawn when measuring ROI thickness
  - <code>draw</code>: 1 to draw slice by slice calculations, including ROI thickness and volume; 0 to exclude all drawings
 
-The function calculates, saves, and outputs 3 variables (Figure 1):
+The function calculates, saves, and outputs 3 main variables (Figure 1), amongst others:
   - <code>roi_gm_th</code>: thickness of the ROI, in mm, and is the mean distance between the outer and inner masks. It is calculated by averaging voxel-by-voxel nonzero thickness measurements taken in two directions (outer to inner mask (Figure 1a), and inner to outer mask (Figure 1b)), in each slice, and following user-specified step size. When the ROI represents a gyrus, the outer and inner masks correspond to GM and WM, and the mean thickness corresponds to gyral or cortical thickness. This part of the code is based on a tool previously developed by C. Gray (Edinburgh Imaging and Edinburgh Clinical Research Facility, The University of Edinburgh, Edinburgh, Scotland, UK) for the purpose of measuring the distance between a stent and the arterial wall inside which it lies. The basics of the CRIC tool with regards to thickness measurements apply to our work, but we have since adapted and expanded it in order to account for complicated curvatures in gyral folding.
   - <code>roi_gm_vol</code>: volume of the entire ROI, in mm<sup>3</sup>, calculated by summing the area of the ROI, e.g., a gyrus, in each slice (Figure 1c).
   - <code>roi_wm_sa</code>: inner mask's surface area, in mm<sup>2</sup>, calculated by summing the length of the inner mask, e.g., WM, in each slice (Figure 1c).
@@ -50,7 +50,24 @@ In the event that multiple segments constitute an ROI, the 3 metrics are calcula
 
 Additionally, the corresponding mean Frechet and modified Hausdorff distances between the paired masks are calculated and saved as matrices. 
 
+All files are saved under the current working directory.
+
+The table below lists the filenames corresponding to all saved measurements:
+
+| Filename                              | Description                                 |
+|:------------------------------------- |:------------------------------------------------------------------|
+| subj_roi_hem_filled_step(step_size).nii | filled binary volume representing the ROI bound by the 2 input masks|
+| subj_roi_hem_thickness_WMtoGM_step(step_size).mat | array of thicknesses measured from inner to outer mask
+| subj_roi_hem_thickness_GMtoWM_step(step_size).mat | array of thicknesses measured from outer to inner mask
+| subj_roi_hem_total_thickness_step(step_size).mat | total ROI thickness, i.e., <code>roi_gm_th</code>
+| subj_roi_hem_frechet_step(step_size).mat | array of all Frechet thicknesses measured between the 2 masks
+| subj_roi_hem_mean_frechet_step(step_size).mat | mean of all Frechet thicknesses measured between the 2 masks
+| subj_roi_hem_modified_hausdorff_step(step_size).mat | array of all modified Hausdorff thicknesses measured between the 2 masks
+| subj_roi_hem_mean_modified_hausdorff_step(step_size).mat | mean of all modified Hausdorff thicknesses measured between the 2 masks
+| subj_roi_hem_WM_sa_step(step_size).mat | array of all inner mask surface area measurements per slice
+| subj_roi_hem_total_WM_sa_step(step_size).mat | total surface area of ROI's inner mask, i.e., <code>roi_wm_sa</code>
+| subj_roi_hem_GM_vol_step(step_size).mat | array of the area between the masks, measured per slice
+| subj_roi_hem_total_GM_vol_step(step_size).mat | total ROI volume, i.e., <code>roi_gm_vol</code>
+
+
 For an example on how this tool can be used, please refer to our _[short tutorial](https://github.com/Edinburgh-Imaging/Masks2Metrics/wiki/Short-tutorial)_ page. A _[workflow](https://github.com/Edinburgh-Imaging/Masks2Metrics/wiki/Workflow)_ page is also available highlighting communication between all the functions.
-
-
-
