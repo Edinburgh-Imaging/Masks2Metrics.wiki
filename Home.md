@@ -27,7 +27,7 @@ The following variables are required as input:
  - <code>roi</code>: the name of the region of interest that is outlined
  - <code>hem</code>: the hemisphere to which the ROI belongs
  - <code>step_size</code>: used to identify the second endpoint of the line to which the perpendicular will be drawn when measuring ROI thickness
- - <code>draw</code>: 1 to draw slice by slice calculations, including ROI thickness and volume; 0 to exclude all drawings
+ - <code>draw</code>: 1 to generate figures showing slice by slice calculations, including ROI thickness and volume; 0 to exclude all figures.
 
 The function calculates, saves, and outputs 3 main variables (Figure 1), amongst others:
   - <code>roi_gm_th</code>: thickness of the ROI, in mm, and is the mean distance between the outer and inner masks. It is calculated by averaging voxel-by-voxel nonzero thickness measurements taken in two directions (outer to inner mask (Figure 1a), and inner to outer mask (Figure 1b)), in each slice, and following user-specified step size. When the ROI represents a gyrus, the outer and inner masks correspond to GM and WM, and the mean thickness corresponds to gyral or cortical thickness. This part of the code is based on a tool previously developed by C. Gray (Edinburgh Imaging and Edinburgh Clinical Research Facility, The University of Edinburgh, Edinburgh, Scotland, UK) for the purpose of measuring the distance between a stent and the arterial wall inside which it lies. The basics of the CRIC tool with regards to thickness measurements apply to our work, but we have since adapted and expanded it in order to account for complicated curvatures in gyral folding.
