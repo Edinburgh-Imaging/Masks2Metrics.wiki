@@ -13,11 +13,13 @@ Welcome to the Masks2Metrics wiki!
 
 **Usage:**
 
-The ROI must be defined by paired NIfTI (.nii) masks, and drawn continuously along one direction (x-, y- or z-axis). In the case of the ROI being a gyrus, the paired masks would be the corresponding grey matter (GM) and white matter (WM) curves. Paired ROI .nii masks are expected to be of the form _subj_roi_hem_gm/wmsegment#.nii_. An example of a pair corresponding to subject 1's right superior frontal gyrus (SFG) would be _1_sfg_r_gm1.nii_ and _1_sfg_r_wm1.nii_. The ROI metrics calculated in that case correspond to grey matter thickness (_GM<sub>th</sub>_), grey matter volume(_GM<sub>vol</sub>_),and white matter surface area (_WM<sub>sa</sub>_).
+The ROI must be defined by paired NIfTI (.nii, https://nifti.nimh.nih.gov/nifti-1) masks, each of which is drawn continuously in 2D, along one direction (x-, y- or z-axis), as a a set binary pixels. In the case of the ROI being a gyrus, the paired masks would be the corresponding grey matter (GM) and white matter (WM) curves. Paired ROI .nii masks are expected to be of the form _subj_roi_hem_gm/wmsegment#.nii_. An example of a pair corresponding to subject 1's right superior frontal gyrus (SFG) would be _1_sfg_r_gm1.nii_ and _1_sfg_r_wm1.nii_. The ROI metrics calculated in that case correspond to grey matter thickness (_GM<sub>th</sub>_), grey matter volume(_GM<sub>vol</sub>_),and white matter surface area (_WM<sub>sa</sub>_).
+
+The paired NifTi masks can be drawn using software such as MRIcron (http://people.cas.sc.edu/rorden/mricron/index.html), while following the detailed drawing instructions on their website (http://people.cas.sc.edu/rorden/mricron/stats.html).
 
 After browsing to the directory containing the paired masks, the code is run using a single command line of the form:
 
-<code>function [roi_gm_mean_thickness, roi_gm_vol, roi_wm_sa] = masks2metrics(subj, segments, roi, hem, step_size, draw)</code>
+<code>[roi_gm_mean_thickness, roi_gm_vol, roi_wm_sa] = masks2metrics(subj, segments, roi, hem, step_size, draw)</code>
 
 The following variables are required as input: 
  - <code>subj</code>: the subject's number
